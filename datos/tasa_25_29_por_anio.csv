@@ -1,4 +1,4 @@
-anio,tasa_x100mil,proporcion,porcentaje
-2023,13.53,0.35,35
-2024,12.87,0.33,33
-2025,12.41,0.32,32
+anio,tasa_x100mil,proporcion,porcentaje,variacion_pct_vs_anio_anterior
+2023,13.53,0.35,35,
+2024,12.87,0.33,33,-4.88
+2025,12.41,0.32,32,-3.57

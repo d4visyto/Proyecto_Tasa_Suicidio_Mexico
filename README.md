@@ -39,9 +39,9 @@ El suicidio es un fenómeno complejo de salud pública que requiere considerar f
 | Fuente | INEGI: registros de defunciones por suicidio (*Tabulados interactivos* de Salud mental) y población (*Tabulados interactivos* de Población) |
 | Periodo | 2023-2025 |
 | Cobertura | 32 entidades federativas, por grupo quinquenal de edad y sexo |
-| Base de trabajo | `Mental_Poblacion_integrado (1).xlsx`, hoja *Base integrada*: 665 filas × 24 columnas (población 2020, defunciones 2023, 2024 y 2025 por sexo, promedio 2023-25 y tasas por 100 mil habitantes) |
+| Base de trabajo | [`datos/Mental_Poblacion_integrado.xlsx`](datos/Mental_Poblacion_integrado.xlsx), hoja *Base integrada*: 665 filas × 24 columnas (población 2020, defunciones 2023, 2024 y 2025 por sexo, promedio 2023-25 y tasas por 100 mil habitantes) |
 
-La carpeta [`datos/`](datos/) contiene las tablas de resultados en formato CSV. Detalles en [`datos/LEEME_datos.md`](datos/LEEME_datos.md).
+La carpeta [`datos/`](datos/) contiene la base original, la base limpia y las tablas de resultados en CSV, que se calculan a partir de la base. Detalles en [`datos/LEEME_datos.md`](datos/LEEME_datos.md).
 
 ## Metodología
 
@@ -56,9 +56,11 @@ El notebook [`notebooks/Limpieza_Base_de_Datos.ipynb`](notebooks/Limpieza_Base_d
 1. **Carga y formato:** lectura de la hoja *Base integrada*, limpieza de espacios en texto y conversión de columnas a numéricas. Resultado: 665 filas × 24 columnas, sin filas duplicadas.
 2. **Diagnóstico de faltantes:** los valores nulos están en población 2020 (38 filas, 5.71 %) y en las tasas (71 filas, 10.68 %). Corresponden a categorías sin población censal (*Extranjero* y *Entidad no especificada*) y a la edad *No especificado*, por lo que se conservaron como nulos y no se imputaron (`IMPUTAR_NUMERICAS = False`).
 3. **Valores atípicos:** revisión con la regla del rango intercuartílico (1.5 × RIC) y diagramas de caja. No hay valores negativos.
-4. **Salida:** tabla limpia `base_integrada_limpia.csv`.
+4. **Salida:** tabla limpia [`datos/base_integrada_limpia.csv`](datos/base_integrada_limpia.csv).
 
-> Para ejecutarlo, coloca el archivo de Excel `Mental_Poblacion_integrado (1).xlsx` junto al notebook (o ajusta la variable `archivo` con la ruta correcta).
+### Análisis
+
+El script [`scripts/generar_graficas.py`](scripts/generar_graficas.py) calcula todas las tablas de resultados a partir de la base limpia, las guarda en `datos/` y genera las gráficas en `resultados/`. El notebook [`notebooks/Analisis_Resultados.ipynb`](notebooks/Analisis_Resultados.ipynb) ejecuta el script y muestra las tablas y las gráficas de cada pregunta.
 
 ### Operacionalización de las variables
 
@@ -83,7 +85,7 @@ Todos los análisis usan la **tasa de suicidio por cada 100 mil habitantes**, ca
 
 ## Herramientas
 
-Python (`pandas`, `numpy`, `matplotlib`, `scikit-learn`) para la limpieza de datos; hojas de cálculo para las tablas de frecuencias y gráficas preliminares; Jupyter Notebook para documentar el proceso.
+Python (`pandas`, `numpy`, `matplotlib`, `scikit-learn`) para la limpieza, el cálculo de tablas y las gráficas; Excel para la exploración inicial; Jupyter Notebook para documentar el proceso.
 
 ## Resultados preliminares
 
@@ -118,11 +120,15 @@ La brecha es notoria: la tasa en hombres es cerca de **4.3 veces** la de mujeres
 
 ### 4. Estados con más casos y patrones de edad
 
-Por **promedio anual de defunciones** destacan el Estado de México (1,238.97), Jalisco (708), Chihuahua (537), Guanajuato (516) y la Ciudad de México (440). Veracruz ocupa el sexto lugar con 388. Los casos están muy concentrados: 19 de las 32 entidades (59.4 %) están en el intervalo más bajo (40 a 239.9 defunciones).
+Por **promedio anual de defunciones** destacan el Estado de México (1,238.67), Jalisco (708), Chihuahua (537), Guanajuato (516) y la Ciudad de México (440.33). Veracruz ocupa el sexto lugar con 388.67. Los casos están muy concentrados: 19 de las 32 entidades (59.4 %) están en el intervalo más bajo (40 a 239.9 defunciones).
 
 ![Top 6 estados](resultados/05_defunciones_top6_estados.png)
 
-Al usar la **tasa por 100 mil habitantes**, el estado con la tasa más alta es **Chihuahua**. Su pico está entre 25 y 34 años (23.47 y 23.82), como a nivel nacional, pero con una diferencia importante: la tasa **vuelve a subir en personas mayores de 80 años** (15.93 y 19.39), algo que no se observa a nivel nacional.
+Al usar la **tasa por 100 mil habitantes**, que ajusta por el tamaño de la población, el estado con la tasa más alta es **Chihuahua** (14.35), seguido muy de cerca por Yucatán (14.15) y después por Aguascalientes (11.67) y Quintana Roo (11.59). La tasa nacional es 7.18.
+
+![Tasa por estado](resultados/06_tasa_por_estado.png)
+
+En Chihuahua, el pico está entre 25 y 34 años (23.47 y 23.82), como a nivel nacional, pero con una diferencia importante: la tasa **vuelve a subir en personas mayores de 80 años** (15.93 y 19.39), algo que no se observa a nivel nacional.
 
 ![Chihuahua por rango de edad](resultados/04_tasa_chihuahua_por_rango_edad.png)
 
@@ -154,14 +160,18 @@ El cronograma completo está en [`docs/Cronograma_de_actividades.docx`](docs/Cro
 Proyecto_Tasa_Suicidio_Mexico/
 ├── datos/
 │   ├── LEEME_datos.md
+│   ├── Mental_Poblacion_integrado.xlsx      # base original integrada (INEGI)
+│   ├── base_integrada_limpia.csv            # base después de la limpieza
 │   ├── tasa_por_rango_edad_nacional.csv
 │   ├── tasa_25_29_por_anio.csv
 │   ├── tasa_25_29_por_sexo.csv
 │   ├── tasa_chihuahua_por_rango_edad.csv
 │   ├── defunciones_promedio_por_estado_top6.csv
-│   └── distribucion_frecuencias_estados.csv
+│   ├── distribucion_frecuencias_estados.csv
+│   └── ranking_estados_por_tasa.csv
 ├── notebooks/
-│   └── Limpieza_Base_de_Datos.ipynb
+│   ├── Limpieza_Base_de_Datos.ipynb
+│   └── Analisis_Resultados.ipynb
 ├── docs/
 │   ├── Descripcion_del_problema.pdf
 │   ├── Resultados_preliminares.pdf
@@ -175,16 +185,18 @@ Proyecto_Tasa_Suicidio_Mexico/
 
 ## Cómo reproducir
 
-**Limpieza de datos:** abre `notebooks/Limpieza_Base_de_Datos.ipynb` con Jupyter y ejecútalo (requiere el archivo de Excel indicado arriba).
-
-**Gráficas de resultados:**
-
 ```bash
 pip install -r requirements.txt
-python scripts/generar_graficas.py
+cd notebooks
+jupyter notebook
 ```
 
-Las imágenes se guardan en `resultados/`.
+1. Ejecuta `Limpieza_Base_de_Datos.ipynb`: lee `datos/Mental_Poblacion_integrado.xlsx` y genera `datos/base_integrada_limpia.csv`.
+2. Ejecuta `Analisis_Resultados.ipynb`: calcula las tablas y las gráficas y las muestra.
+
+Los notebooks usan rutas relativas (`../datos/`), así que deben abrirse desde la carpeta `notebooks/`. También puedes generar solo las tablas y las gráficas desde la raíz del repositorio con `python scripts/generar_graficas.py`.
+
+En Google Colab, sube el archivo de Excel y cambia la variable `archivo` en la primera celda de código.
 
 ## Autores
 
