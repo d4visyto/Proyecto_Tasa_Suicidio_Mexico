@@ -87,6 +87,8 @@ Todos los análisis usan la **tasa de suicidio por cada 100 mil habitantes**, ca
 
 Python (`pandas`, `numpy`, `matplotlib`, `scikit-learn`) para la limpieza, el cálculo de tablas y las gráficas; Excel para la exploración inicial; Jupyter Notebook para documentar el proceso.
 
+Se usó IA (Claude) como apoyo para organizar el repositorio y escribir el script que calcula las tablas y gráficas desde la base. El planteamiento, la limpieza de datos, el análisis en Excel y las conclusiones son del equipo; los resultados del script coinciden con las tablas calculadas por el equipo.
+
 ## Resultados preliminares
 
 ### 1. Rango de edad con la tasa más alta
@@ -138,7 +140,7 @@ El suicidio en México se concentra en adultos jóvenes de 25 a 29 años, con un
 
 ## Cronograma de actividades
 
-El cronograma completo está en [`docs/Cronograma_de_actividades.docx`](docs/Cronograma_de_actividades.docx) y se va actualizando conforme avanza el proyecto.
+El cronograma completo está en [`docs/Cronograma_de_actividades.pdf`](docs/Cronograma_de_actividades.pdf).
 
 | Fecha (2026) | Actividad |
 |---|---|
@@ -152,7 +154,10 @@ El cronograma completo está en [`docs/Cronograma_de_actividades.docx`](docs/Cro
 | 11 nov | Operacionalización de las variables |
 | 12 nov | Diseño estadístico y cronograma de actividades |
 | 18-24 nov | Resultados preliminares |
-| 25 nov en adelante | Repositorio de GitHub |
+| 25-26 nov | Inicio y avance del repositorio de GitHub |
+| 1 dic | Integración de la base de datos al repositorio y corrección de los resultados preliminares |
+| 2 dic | Notebook de análisis, tablas y gráficas generadas a partir de la base de datos |
+| 3 dic | Actualización del README y del cronograma; conclusión del repositorio |
 
 ## Estructura del repositorio
 
@@ -175,7 +180,7 @@ Proyecto_Tasa_Suicidio_Mexico/
 ├── docs/
 │   ├── Descripcion_del_problema.pdf
 │   ├── Resultados_preliminares.pdf
-│   └── Cronograma_de_actividades.docx
+│   └── Cronograma_de_actividades.pdf
 ├── resultados/        # gráficas (.png)
 ├── scripts/
 │   └── generar_graficas.py
