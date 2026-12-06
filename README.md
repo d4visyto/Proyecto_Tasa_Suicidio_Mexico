@@ -142,6 +142,10 @@ El suicidio en México se concentra en adultos jóvenes de 25 a 29 años, con un
 
 El cronograma completo está en [`docs/Cronograma_de_actividades.pdf`](docs/Cronograma_de_actividades.pdf).
 
+![Cronograma de actividades, página 1](docs/cronograma_pagina_1.png)
+
+![Cronograma de actividades, página 2](docs/cronograma_pagina_2.png)
+
 | Fecha (2026) | Actividad |
 |---|---|
 | 1 oct | Elección del tema de investigación |
@@ -180,7 +184,9 @@ Proyecto_Tasa_Suicidio_Mexico/
 ├── docs/
 │   ├── Descripcion_del_problema.pdf
 │   ├── Resultados_preliminares.pdf
-│   └── Cronograma_de_actividades.pdf
+│   ├── Cronograma_de_actividades.pdf
+│   ├── cronograma_pagina_1.png
+│   └── cronograma_pagina_2.png
 ├── resultados/        # gráficas (.png)
 ├── scripts/
 │   └── generar_graficas.py
